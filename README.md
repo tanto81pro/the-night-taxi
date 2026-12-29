@@ -1,2 +1,20 @@
-# the-night-taxi
-The Night Taxi - realistic first-person horror game in your browser (TR/EN)
+# The Night Taxi
+
+A realistic first-person horror game that runs in your browser. You drive a taxi through a rainy city at night. Look at every passenger before you open the door: not everyone waiting in the rain is human. You have two bullets a night.
+
+**Play:** https://tanto81pro.github.io/the-night-taxi/
+
+- Five nights, an ending, and an endless mode
+- Turkish and English, with voices
+- W/S gas and brake, A/D steer, mouse look, F flashlight, 6 look closer, G gun, Tab rules
+- Best on a computer with headphones. Contains sudden scares, loud sounds and flickering lights.
+
+## Türkçe
+
+Tarayıcıda oynanan gerçekçi bir korku oyunu. Gece taksicisisin. Kapıyı açmadan önce yolcuya iyice bak, çünkü yağmurda bekleyen herkes insan değil. Her gece sadece iki mermin var.
+
+## Credits
+
+- Idea, design and testing: tanto81pro. Code: written with Claude.
+- People: MakeHuman and Ara 3D (CC0). Motion: mocap.cs.cmu.edu (created with funding from NSF EIA-0196217).
+- Engine: [three.js](https://threejs.org) (MIT). Voices are AI generated with Supertonic 3.
