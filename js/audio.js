@@ -56,7 +56,7 @@ export class Sound {
   // Konuşma kayıtları: voice/liste_<dil>.json hangi sözün nerede olduğunu söyler
   async voices(who, L) { this.L = L;
     this.vl ||= {}; this.vb ||= {}; const list = await (this.vl[L] ||= fetch(`voice/liste_${L}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))); const k = who + '_' + L; if (!this.on || !list[who] || this.vb[k]) return;
-    for (const q of Object.keys(this.vb)) if (!/^(radio|fx)/.test(q) && Object.keys(this.vb).length > 4) delete this.vb[q];
+    for (const q of Object.keys(this.vb)) if (!/^(radio|fx|nav)/.test(q) && Object.keys(this.vb).length > 5) delete this.vb[q];
     this.vb[k] = { list: list[who] }; try { const r = await fetch(`voice/${k}.mp3`); this.vb[k].buf = await this.c.decodeAudioData(await r.arrayBuffer()); } catch { delete this.vb[k]; }
   }
   speak(key, text, o = {}) { // kayıt varsa kaydı çalar, yoksa mırıldanır
@@ -68,7 +68,7 @@ export class Sound {
   }
   mouth() { if (!this.on || !this.env) return 0; const t = this.c.currentTime; for (const [a, b, v] of this.env) if (t >= a && t <= b) return v ?? 1; return 0; }
   update(dt, S) {
-    if (!this.on) return; if (this.mOn) this.band(); const v = S.v; const out = S.win; this.set(this.rain.g, (.05 + out * .16) * S.rain); this.set(this.rain.f, 900 + out * 5200); this.set(this.rainHi.g, out * .05 * S.rain); this.set(this.roof.g, .55 * S.rain); this.set(this.road.g, Math.min(.5, v * .024)); this.set(this.road.f, 300 + v * 38); this.set(this.stat.g, S.stat * .16); this.set(this.cabin.g, .2);
+    if (!this.on) return; if (this.mOn) this.band(); const v = S.v; const out = S.win; this.set(this.rain.g, (.05 + out * .16) * S.rain); this.set(this.rain.f, 900 + out * 5200); this.set(this.rainHi.g, out * .05 * S.rain); this.set(this.roof.g, .55 * S.rain); this.set(this.road.g, Math.min(.5, v * .024)); this.set(this.road.f, 300 + v * 38); this.set(this.stat.g, S.stat * .16); this.set(this.cabin.g, .2); if (S.sea || this.seaL) { this.seaL ||= this.loop(this.brown, 'lowpass', 700, 0); this.st = (this.st || 0) + dt; this.set(this.seaL.g, (S.sea || 0) * (.16 + .15 * Math.sin(this.st * .62)) * (1 + out), .5); this.set(this.seaL.f, 480 + 420 * Math.max(0, Math.sin(this.st * .62)), .4); }
     const rpm = S.engine ? 24 + S.rpm * 19 : 0; for (const e of this.eng) { this.set(e.o.frequency, Math.max(1, rpm * e.k), .08); this.set(e.g.gain, S.engine ? [.055, .07, .03][this.eng.indexOf(e)] * (.6 + S.thr * .8) : 0, .15); this.set(e.f.frequency, 170 + S.thr * 260 + v * 9); }
     this.dr.forEach((g, i) => this.set(g.gain, (.018 + S.fear * .085) * (i < 2 ? 1 : S.fear), .8)); this.hb -= dt; if (S.fear > .3 && this.hb < 0) { this.hb = 1.05 - S.fear * .55; this.tone(56, .16, .5 * S.fear, { to: 38 }); this.tone(50, .16, .36 * S.fear, { to: 34, d: .17 }); }
   }

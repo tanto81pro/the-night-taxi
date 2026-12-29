@@ -6,7 +6,8 @@ A realistic first-person horror game that runs in your browser. You drive a taxi
 
 - Five nights, an ending, and an endless mode
 - Turkish and English, with voices
-- W/S gas and brake, A/D steer, mouse look, F flashlight, 6 look closer, G gun, Tab rules
+- Thirteen destinations, from a lighthouse to an amusement park, with intersections, red lights and U-turns on the way
+- W/S gas and brake, Shift speed up, A/D steer and pick a turn, Z U-turn, mouse look, F flashlight, 6 look closer, G gun, Tab rules
 - Best on a computer with headphones. Contains sudden scares, loud sounds and flickering lights.
 
 ## Türkçe

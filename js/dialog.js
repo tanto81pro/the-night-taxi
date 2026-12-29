@@ -144,6 +144,10 @@ export const ANOMALY_LINES = {
   a5: ['Bana bak. Daha uzun bak.', 'Look at me. Keep looking.'],
   c1: ['Yavaş! İkimizi de öldüreceksin!', 'Slow down! You will kill us both!'],
   c2: ['Önüne baksana! Yola bak!', 'Look ahead! Watch the road!'],
+  a6: ['Evet. Bu yol daha güzel. Burada kimse yok.', 'Yes. I like this road better. There is nobody here.'],
+  c3: ['Buradan dönmeyecektik ki. Yanlış yola girdik.', 'This is not the way. You took the wrong turn.'],
+  c4: ['Kırmızı yanıyordu! Görmedin mi?', 'That was a red light! Did you not see it?'],
+  c5: ['Biraz yavaş gitsek? Korkuyorum.', 'Can we slow down a little? I am scared.'],
   a_out: ['Beni yine göreceksin.', 'You will see me again.'],
 };
 export const RADIO = {
@@ -163,9 +167,23 @@ export const RADIO = {
   stall: ['Motorun mu durdu? Kontağı çevir. Hemen!', 'Did your engine die? Turn the key. Now!'],
   works: ['İleride yol çalışması var. Dikkat et.', 'There is roadwork ahead. Be careful.'],
   look: ['Taksi kırk altı, yola bak!', 'Taxi forty six, eyes on the road!'],
+  red: ['Kırmızı ışıkta geçmişsin. Ceza senden kesilecek.', 'You ran a red light. The fine is on you.'],
   inf: ['Bu gece sabah olmayacak. Bakalım ne kadar dayanacaksın.', 'Morning is not coming tonight. Let us see how long you last.'],
   ok1: ['Baktım. Bu yolcu kayıtlarda var.', 'I checked. This passenger is in our records.'],
   no1: ['Baktım. Kayıtlarda böyle biri yok. Açma!', 'I checked. There is nobody like that in our records. Do not open!'],
   end: ['Vardiya bitti. Eve git. Kapını kilitle.', 'Your shift is over. Go home. Lock your door.'],
   final: ['Taksi kırk altı. Kimliğine baktın mı? O fotoğraftaki adam dün gece öldü. Peki, sen kimsin?', 'Taxi forty six. Did you look at your card? The man in that photo died last night. So, who are you?'],
+};
+// Navigasyonun sesi. x ile başlayanlar bozulduğunda söyledikleri.
+export const NAV = {
+  l: ['İleriden sola dönün.', 'Turn left ahead.'],
+  r: ['İleriden sağa dönün.', 'Turn right ahead.'],
+  s: ['Kavşaktan düz devam edin.', 'Go straight at the intersection.'],
+  u: ['Kavşakta U dönüşü yapın.', 'Make a U-turn at the intersection.'],
+  re: ['Rota yeniden hesaplanıyor.', 'Recalculating the route.'],
+  end: ['Hedefinize yaklaştınız.', 'You are approaching your destination.'],
+  sp: ['Hız sınırını aştınız.', 'You are over the speed limit.'],
+  x1: ['Geri dönün. Geri dönün. Geri dönün.', 'Turn back. Turn back. Turn back.'],
+  x2: ['Arka koltuğa bakmayın.', 'Do not look at the back seat.'],
+  x3: ['Hedefinize canlı varamayacaksınız.', 'You will not arrive alive.'],
 };
