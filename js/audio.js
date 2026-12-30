@@ -34,6 +34,9 @@ export class Sound {
   breath(g = .12) { this.noise(1.0, 'bandpass', 900, g, { a: .45, q: 1.6, to: 1500 }); this.noise(1.2, 'bandpass', 700, g * .9, { d: 1.15, a: .35, q: 1.6, to: 380 }); }
   bang(k = 1) { this.noise(.18, 'lowpass', 420, 2.2 * k, { b: 1, r: 1 }); this.tone(88, .2, 1.1 * k, { to: 36 }); this.noise(.06, 'bandpass', 1300, .5 * k, { q: 2 }); }
   screech(g = .5) { for (const f of [1040, 1390, 2230]) this.tone(f * (.95 + Math.random() * .1), .5, .035 * g, { w: 'sawtooth', to: f * .82, a: .08 }); this.noise(.5, 'bandpass', 2300, .5 * g, { q: 5, to: 1500, a: .06 }); }
+  bell(n = 3) { for (let i = 0; i < n; i++) for (const [k, g] of [[.5, .16], [1, .2], [1.19, .12], [1.5, .07], [2, .09], [2.67, .04]]) this.tone(147 * k, 4.2 / Math.sqrt(k), g, { d: i * 1.7, r: 1 }); }
+  fogHorn(f = 82, d = 2.4) { for (const k of [1, 1.004, 1.5]) this.tone(f * k, d, k > 1.2 ? .06 : .2, { w: 'sawtooth', a: .3, to: f * k * .985, r: 1 }); }
+  powerDown() { this.tone(118, 1.3, .3, { w: 'sawtooth', to: 22 }); this.tone(1900, .5, .05, { to: 130 }); this.noise(.12, 'bandpass', 700, 1, { q: 2, r: 1 }); }
   horn() { for (const f of [392, 494]) { this.tone(f, .55, .17, { w: 'square', a: .02, to: f * .995 }); this.tone(f * 2, .55, .05, { w: 'sawtooth', a: .02 }); } }
   starter() { for (let i = 0; i < 7; i++) { this.noise(.09, 'bandpass', 330, .8, { q: 3, d: i * .13 }); this.tone(62, .1, .4, { d: i * .13, w: 'sawtooth', to: 48 }); } }
   glass() { for (let i = 0; i < 12; i++) this.tone(2400 + Math.random() * 5200, .18 + Math.random() * .3, .06, { d: Math.random() * .16, w: 'triangle' }); this.noise(.22, 'highpass', 3200, .8); }
