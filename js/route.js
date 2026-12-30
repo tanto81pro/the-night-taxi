@@ -16,7 +16,9 @@ function curv(s) {
   return plain(s);
 }
 function bake(o, s0, s1 = MAXS) { let j = Math.max(0, Math.round(s0 / DS)); const e = Math.min(N - 1, Math.round(s1 / DS)); for (; j < e; j++) { const k = curv((j + .5) * DS), y = o.y[j], n = y + k * DS, a = (y + n) / 2; o.y[j + 1] = n; o.x[j + 1] = o.x[j] - Math.sin(a) * DS; o.z[j + 1] = o.z[j] - Math.cos(a) * DS; } }
-export const rebake = s => bake(M, Math.max(0, s));
+let baked = 0; const lim = s => Math.min(MAXS, s, Math.max(0, kinds.length * CH - 64)); // yalnız planlanan yol hesaplanır, gerisi yaklaştıkça
+export const rebake = s => { s = Math.max(0, s); baked = Math.max(s, lim(s + 1500)); bake(M, s, baked); };
+const extend = s => { if (baked < Math.min(MAXS, s)) { const e = Math.max(baked, lim(s + 500)); if (e > baked) { bake(M, baked, e); baked = e; } } };
 const at = s => { s = Math.max(0, Math.min(MAXS - 1, s)) / DS; const i = Math.floor(s); return [i, s - i]; };
 export function yawAt(s) { const [i, f] = at(s); return A.y[i] + (A.y[i + 1] - A.y[i]) * f; }
 export function curvAt(s) { return (yawAt(s + .5) - yawAt(s - .5)); }
@@ -30,7 +32,7 @@ export function within(o, f) { const p = A; A = o; try { return f(); } finally {
 const rn = n => Math.random() * n | 0, end = () => kinds.length, city = (n, k = 0) => { while (n-- > 0) kinds.push(k); };
 export function addHub(want) { hubs.set(end(), { i: end(), want: want ?? (Math.random() < .08 ? 2 : rn(3) - 1), dir: null }); kinds.push(0); }
 function pattern() { city(5 + rn(2)); const r = Math.random(); if (r < .5) { const k = r < .2 ? 1 : r < .32 ? 2 : 3; city(k == 2 ? 4 : 5 + rn(2), k); city(5); } addHub(); }
-export function ensure(s) { const n = Math.ceil(s / CH) + 1; let g = 0; while (end() < n && g++ < 90) pattern(); }
+export function ensure(s) { const n = Math.ceil(s / CH) + 1; let g = 0; while (end() < n && g++ < 90) pattern(); extend(s - 200); }
 export function reset(first = 7) { kinds.length = 0; hubs.clear(); places.length = 0; R.seed = rn(4000) * 1; city(first); addHub(); ensure(1200); M.y[0] = M.x[0] = M.z[0] = 0; rebake(0); }
 export function cut(i) { kinds.length = Math.min(kinds.length, i); for (const k of [...hubs.keys()]) if (k >= i) hubs.delete(k); for (let j = places.length; j--;) if (places[j].i1 >= i) places.splice(j, 1); }
 // i. parçadan başlayan yolculuk. wants: kavşaklarda dönülecek yönler
@@ -41,3 +43,5 @@ export function nextHub(s) { let b = null; for (const h of hubs.values()) if (h.
 export function hubGap(s) { for (const h of hubs.values()) if (h.dir != null && s > h.i * CH - 2 && s < h.i * CH + (h.dir == 2 ? 62 : 26)) return 0; const h = nextHub(s); return h ? h.i * CH - s : 1e4; }
 // Yolcu alınabilecek düz bir şehir parçası
 export function spot(s) { for (let i = Math.ceil(s / CH); ; i++) { ensure((i + 8) * CH); if ([-1, 0, 1].every(k => (kinds[i + k] ?? 9) == 0) && ![-1, 0, 1, 2].some(k => hubs.has(i + k)) && !places.some(p => i >= p.i0 - 1 && i <= p.i1 + 1)) return i * CH + 16; if (i > MAXS / CH - 12) return s; } }
+// Isıtma turu: her bölgeden bir parça ve bir kavşak. Durulacak yerleri döndürür.
+export function tour() { kinds.length = 0; hubs.clear(); places.length = 0; R.seed = 7; city(5); addHub(1); city(5); city(5, 1); city(5, 3); city(5, 4); city(5, 2); city(8); addHub(0); city(30); M.y[0] = M.x[0] = M.z[0] = 0; rebake(0); hubs.get(5).dir = 0; const o = [CH * 3.5]; hubs.get(5).dir = null; for (const i of [12.5, 17.5, 22.5, 27.5]) o.push(CH * i); return o; }
