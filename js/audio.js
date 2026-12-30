@@ -1,7 +1,7 @@
 // Bütün sesler tarayıcıda üretilir. Konuşma kaydı varsa onu çalar, yoksa mırıldanır.
 export class Sound {
   constructor() { this.on = false; this.vol = .9; }
-  start() {
+  start() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
     if (this.on) return this.c.resume(); const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.on = true; c.resume?.(); const m = this.master = c.createGain(); m.gain.value = this.vol; const cp = c.createDynamicsCompressor(); cp.threshold.value = -14; cp.ratio.value = 5; m.connect(cp).connect(c.destination);
     const len = c.sampleRate * 4, mk = f => { const b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); f(d); return b; }; this.white = mk(d => { for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; }); this.brown = mk(d => { let l = 0; for (let i = 0; i < len; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.4; } });
     this.dropsB = mk(d => { for (let k = 0; k < 900; k++) { const s = Math.random() * (len - 900) | 0, a = Math.random() ** 3 * .8, f = .05 + Math.random() * .25; for (let i = 0; i < 700; i++) d[s + i] += a * Math.exp(-i / 90) * Math.sin(i * f); } });
