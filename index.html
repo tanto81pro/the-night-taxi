@@ -22,7 +22,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .set{display:grid;grid-template-columns:auto minmax(0,190px);gap:clamp(0px,.6vh,6px) 16px;align-items:center;max-width:360px;font-size:15px;color:#bdb6a8}
 .set select{background:#15181d;padding:0 12px;font-size:16px}.set input{accent-color:var(--sari);width:100%;height:30px}
 .foot{font-size:14px;color:#97907f;max-width:44em;margin:0}
-#lang{position:absolute;top:18px;right:22px;border-bottom:1px solid #777}
+#sag{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));display:flex;gap:20px;align-items:center}#lang{border-bottom:1px solid #777}
+#kur{display:flex;align-items:center;gap:9px;padding:0 16px;border:1px solid var(--sari);color:var(--sari);background:rgba(8,9,11,.6);border-radius:8px;font-size:16px}#kur:hover{background:rgba(240,176,30,.16)}#kur svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#kurI{position:absolute;right:22px;bottom:14px;margin:0}
+#kurK{position:fixed;inset:0;z-index:12;background:rgba(3,4,6,.8);display:grid;place-items:center;padding:16px;overflow:auto;touch-action:auto}#kurK>div{background:#101318;border:1px solid #3a3d44;border-radius:12px;padding:22px 26px 24px;max-width:440px}#kurK h2{font-size:32px}#kurK ol{margin:14px 0 20px;padding-left:1.2em;font-size:17px;color:#d6cfc1}#kurK li{margin:8px 0}#kurK b{color:var(--ink)}
 #pause,#res{background:rgba(3,4,6,.82)}#res{background:#040507;align-items:flex-start}#res h1{font-size:clamp(44px,7vw,92px)}#rM{font:700 34px "Barlow Condensed";color:var(--sari)}#res p{margin:0;font-size:19px;max-width:30em}
 #load{background:#050608}#load h1{font-size:clamp(50px,8vw,100px)}#bar{height:4px;background:#22252b;max-width:420px}#bar i{display:block;height:100%;width:0;background:var(--sari);transition:width .3s}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3;text-shadow:0 1px 6px #000}
@@ -61,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style></head><body>
 <canvas id="c"></canvas>
 <section class="scr" id="load"><h1>The Night Taxi</h1><div id="bar"><i id="bi"></i></div><p class="foot" id="lt">Şehir hazırlanıyor</p></section>
-<section class="scr" id="menu" hidden><button id="lang">English</button><h1>The Night <br>Taxi</h1>
+<section class="scr" id="menu" hidden><div id="sag"><button id="kur" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-en="Add as an app">Uygulama olarak ekle</span></button><button id="lang">English</button></div><p class="foot" id="kurI" hidden></p><h1>The Night <br>Taxi</h1>
 <p data-en="Look before you open the door. Not everyone waiting in the rain is human. You have two bullets a night.">Kapıyı açmadan önce iyice bak. Yağmurda bekleyen herkes insan değil. Her gece sadece iki mermin var.</p>
 <button class="big" id="go">Vardiyaya başla</button><div class="row"><div id="nights"></div><button id="inf" hidden></button><button id="shB" data-en="Shop">Dükkân</button></div>
 <div class="set"><label for="q" data-en="Graphics">Grafik</label><select id="q"><option value="low" data-en="Low">Düşük</option><option value="med" data-en="Medium">Orta</option><option value="high" data-en="High">Yüksek</option><option value="ultra" data-en="Ultra">Ultra</option></select><label for="ex" data-en="Brightness">Parlaklık</label><input id="ex" type="range" min=".7" max="2.4" step=".05"><label for="vo" data-en="Volume">Ses</label><input id="vo" type="range" min="0" max="1" step=".05"><label for="sn" class="pc" data-en="Look speed">Bakış hızı</label><input id="sn" class="pc" type="range" min=".3" max="2.5" step=".1"></div><p class="foot" id="gpu"></p>
@@ -77,9 +79,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <div class="ped"><button class="hiz" data-k="ShiftLeft" data-en="FAST">HIZLI</button><button class="fren" data-k="KeyS" data-en="BRAKE">FREN</button><button class="gaz" data-k="KeyW" data-en="GAS">GAZ</button></div>
 <div class="ust"><button id="tb" aria-label="Arkaya bak"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.600"/></svg></button><button id="tm" aria-label="Diğer"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><button id="tp" aria-label="Mola"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
 <div id="more"><button data-a="Tab" data-en="Rules">Kurallar</button><button data-a="KeyH" data-en="Horn">Korna</button><button data-a="KeyR" data-en="Radio">Radyo</button><button data-a="KeyT" data-en="Wipers">Silecek</button><button data-a="KeyK" data-en="My card">Kimliğim</button></div></div></div>
+<div id="kurK" hidden role="dialog" aria-modal="true" aria-labelledby="kurB"><div><h2 id="kurB" data-en="Add as an app">Uygulama olarak ekle</h2><ol id="kurL"></ol><button class="big" id="kurT" data-en="Got it">Tamam</button></div></div>
 <div id="yan"><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2"/></svg><span data-en="Turn your phone sideways">Telefonunu yan çevir</span></div>
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__kur=e})</script>
 <script type="module">
-import * as g from './js/game.js';window.game=g;
-try{await g.boot(p=>{document.getElementById('bi').style.width=p*100+'%'});g.menu();document.title='The Night Taxi';window.hazir=1}
+import * as g from './js/game.js';import{baslat,goster}from'./js/kur.js';window.game=g;baslat();
+try{await g.boot(p=>{document.getElementById('bi').style.width=p*100+'%'});g.menu();goster();document.title='The Night Taxi';window.hazir=1}
 catch(e){console.error(e);document.getElementById('lt').textContent='Oyun açılamadı. Tarayıcında 3B grafik (WebGL 2) açık olmalı. '+e.message;window.hazir=-1}
 </script></body></html>

@@ -9,6 +9,7 @@ A realistic first-person horror game that runs in your browser. You drive a taxi
 - Thirteen destinations, from a lighthouse to an amusement park, with intersections, red lights and U-turns on the way
 - W/S gas and brake, Shift speed up, A/D steer and pick a turn, Z U-turn, mouse look, F flashlight, 6 look closer, G gun, Tab rules
 - On a phone or tablet: turn it sideways, slide the left pad to steer, use the pedals on the right, drag anywhere to look around
+- Install it as an app from the menu (phone or computer); once installed it also opens without internet
 - Best with headphones. Contains sudden scares, loud sounds and flickering lights.
 
 ## Türkçe
