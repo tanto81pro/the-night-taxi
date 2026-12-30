@@ -1,6 +1,6 @@
 // Yolcuların gittiği yerler. x: yolun sağı, -z: ileri. Araba x=4.5, z=0 civarında durur.
-import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as T from '../lib/three.module.js';
+import { mergeGeometries } from '../lib/addons/utils/BufferGeometryUtils.js';
 import { box, uvBox, canvasTex, rnd, tex } from './world.js';
 const V = (x, y, z) => new T.Vector3(x, y, z), cyl = (a, b, h, n = 12) => new T.CylinderGeometry(a, b, h, n).translate(0, h / 2, 0);
 const glow = (r, g, b) => new T.MeshBasicMaterial({ color: new T.Color(r, g, b) });

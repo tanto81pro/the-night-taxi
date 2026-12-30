@@ -1,6 +1,6 @@
 // Taksinin içi. Arabanın yerel ekseni: ileri -Z, sağ +X. Şoförün gözü EYE.
-import * as T from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as T from '../lib/three.module.js';
+import { RoundedBoxGeometry } from '../lib/addons/geometries/RoundedBoxGeometry.js';
 import { tex, canvasTex, L_EXT, L_CAB, L_GLASS } from './world.js';
 export const EYE = new T.Vector3(-.38, 1.22, .02);
 

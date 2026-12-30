@@ -1,11 +1,12 @@
 // Yolcular, anomali belirtileri ve dönüşüm
-import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import * as T from '../lib/three.module.js';
+import { GLTFLoader } from '../lib/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../lib/addons/libs/meshopt_decoder.module.js';
 import { L_EXT, L_CAB } from './world.js';
 export const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const cache = new Map();
-export const load = n => { if (!cache.has(n)) cache.set(n, loader.loadAsync('models/' + n + '.glb')); return cache.get(n); };
+export const lite = { people: false, cars: false }; // telefonda ve düşük grafikte hafif modeller
+export const load = n => { if (!cache.has(n)) cache.set(n, loader.loadAsync('models/' + ((n == 'sedan' || n == 'cip' ? lite.cars : lite.people) ? 'm/' : '') + n + '.glb')); return cache.get(n); };
 export const forget = keep => { for (const [k, p] of cache) if (!keep.includes(k)) { cache.delete(k); p.then(g => g.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const v of Object.values(o.material)) v?.isTexture && v.dispose(); o.material.dispose(); } })); } };
 const _p = new T.Vector3(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4(), _a = new T.Vector3(), _b = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
 

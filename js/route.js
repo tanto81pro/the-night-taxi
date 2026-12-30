@@ -1,5 +1,5 @@
 // Rota: yol eğrisi, kavşaklar, bölgeler ve hedef yerleri. Her şey yol boyunca geçen metre (s) ile ölçülür.
-import * as T from 'three';
+import * as T from '../lib/three.module.js';
 export const CH = 32;
 const DS = .5, MAXS = 16000, N = MAXS / DS + 4, mk = () => ({ y: new Float32Array(N), x: new Float32Array(N), z: new Float32Array(N) });
 const M = mk(); let A = M;

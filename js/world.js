@@ -1,6 +1,6 @@
 // Şehir: yol, binalar, sokak lambaları, yağmur, trafik
-import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as T from '../lib/three.module.js';
+import { mergeGeometries } from '../lib/addons/utils/BufferGeometryUtils.js';
 
 export const L_EXT = 0, L_CAB = 1, L_RAIN = 2, L_GLASS = 4;
 const rnd = s => { const x = Math.sin(s * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
